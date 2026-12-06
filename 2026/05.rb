@@ -47,32 +47,34 @@ class Microwave
 end
 
 def smash_buttons
-  numbers = []
+  numbers = [0]
+  old_numbers = numbers.dup
+  old_size = numbers.length
   sum = 0
-  sequence_length = 1
 
-  3.times do
-    [0, 1, 2, 3, 4, 5, 6, 7, 8].repeated_permutation(sequence_length) do |button_sequence|
-      # simulate pressing a sequence of buttons on the microwave
-      mv = Microwave.new(0)
-      old = 0
-      button_sequence.each do |button|
-        new = mv.press_button(button)
-        # optimization 1:
-        # stop simulating if a button press does nothing (then a shorter sequence already got the same result)
-        break if new == old
-
-        old = new
+  loop do
+    old_numbers.each do |start_value|
+      results = []
+      [0, 1, 2, 3, 4, 5, 6, 7, 8].each do |new_button|
+        mv = Microwave.new(start_value)
+        mv.press_button(new_button)
+        results << mv.screen
       end
 
-      # only save result if it is not 0 and if it is a new result
-      next unless mv.screen != 0 && !numbers.include?(mv.screen)
+      # save all results that are not 0 and new
+      results.each do |result|
+        next if result.zero? || numbers.include?(result)
 
-      numbers << mv.screen
-      sum += mv.screen
+        numbers << result
+        sum += result
+      end
+
+      old_numbers = numbers.dup
     end
 
-    sequence_length += 1
+    break if numbers.length == old_size
+
+    old_size = numbers.length
   end
 
   sum
