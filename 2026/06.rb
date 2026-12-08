@@ -34,10 +34,25 @@ class LightingSystem
     # should be a @size x @size grid
     @lights.sort! { |l1, l2| l1.neighbors.count <=> l2.neighbors.count }
     @size = (@lights.count - @lights.count { |l| l.neighbors.count == 4 } + 4) / 4
+
+    # grid preparation
+    @grid = []
+    @grid[0] = []
+    @grid[0][0] = light(98)
+    build_grid
   end
 
-  def find_center
-    # start with a corner
+  def build_grid
+    add_grid_neighbors(0, 0)
+  end
+
+  def add_grid_neighbors(x, y)
+    old_neighbors = [@grid[x - 1, y], @grid[x, y + 1], @grid[x + 1, y], @grid[x, y - 1]]
+    free_neighbors = @grid[x][y].neighbors - old_neighbors
+    free_neighbors.sort { |n1, n2| n1.neighbors.count <=> n2.neighbors.count }
+
+    free_neighbors.each do |neighbor|
+    end
   end
 
   # inefficient stuff

@@ -188,6 +188,6 @@ D is between E and B))
 
 p instr.coordinate_help('SHOVEL')
 
-instr2 = Instructions.new('07_input.txt')
+# instr2 = Instructions.new('07_input.txt')
 
-p instr2.coordinate_help('X')
+# p instr2.coordinate_help('X')
